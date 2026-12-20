@@ -1,0 +1,394 @@
+{
+  "version": 1,
+  "note": "匠甲 NAIL ATELIER 素材库。文件与 name 同名，平铺在仓库根目录，路径为 /<name>.webp。共 44 张，合计 770 KB。（在案例项目里使用时放进 web/assets/，路径即 /assets/<name>.webp）",
+  "groups": [
+    {
+      "key": "hero",
+      "label": "主视觉",
+      "desc": "顾客端首屏大图；hero-nails 为当前使用，hero 为内景备选",
+      "items": [
+        {
+          "name": "hero-nails",
+          "title": "首屏主视觉 · 手部特写",
+          "alt": "裸粉豆沙色亮面指甲的手部特写，手背轻搭在米白色真丝布上，窗边柔和自然光",
+          "px": "1536x864",
+          "quality": 82
+        },
+        {
+          "name": "hero",
+          "title": "沙龙内景（备选）",
+          "alt": "匠甲美甲沙龙内景：浅木色吧台、暖色灯光与绿植",
+          "px": "1200x675",
+          "quality": 76
+        }
+      ]
+    },
+    {
+      "key": "look",
+      "label": "作品特写",
+      "desc": "顾客端「近期作品」区，3 张 4:5 竖图轮换",
+      "items": [
+        {
+          "name": "look-1",
+          "title": "极细法式",
+          "alt": "手握手绘陶瓷咖啡杯，指甲为极细法式白边，杏仁甲型",
+          "px": "1024x1280",
+          "quality": 84
+        },
+        {
+          "name": "look-2",
+          "title": "酒红猫眼",
+          "alt": "深酒红猫眼甲面，带细腻金属光带，手搭在深色哑光台面上",
+          "px": "1024x1280",
+          "quality": 84
+        },
+        {
+          "name": "look-3",
+          "title": "奶白微透",
+          "alt": "奶白色微透甲面，极简，无名指戴一枚细金戒指",
+          "px": "900x1125",
+          "quality": 74
+        }
+      ]
+    },
+    {
+      "key": "scene",
+      "label": "沙龙环境",
+      "desc": "顾客端「沙龙环境」图库，5 张轮换展示",
+      "items": [
+        {
+          "name": "scene-1",
+          "title": "工作台",
+          "alt": "美甲工作台特写，美甲灯与工具摆放整齐",
+          "px": "640x360",
+          "quality": 76
+        },
+        {
+          "name": "scene-2",
+          "title": "候客区",
+          "alt": "美甲沙龙的候客区，奶油色沙发与绿植",
+          "px": "640x360",
+          "quality": 76
+        },
+        {
+          "name": "scene-3",
+          "title": "工具托盘",
+          "alt": "金属托盘里整齐摆放的美甲工具",
+          "px": "640x360",
+          "quality": 76
+        },
+        {
+          "name": "scene-4",
+          "title": "色板陈列",
+          "alt": "一排甲油胶与饰品构成的色板陈列架",
+          "px": "640x360",
+          "quality": 76
+        },
+        {
+          "name": "scene-5",
+          "title": "窗边位",
+          "alt": "窗边操作台，自然光洒在浅色桌面上",
+          "px": "640x360",
+          "quality": 76
+        }
+      ]
+    },
+    {
+      "key": "service",
+      "label": "服务项目",
+      "desc": "6 个服务项目 × 3 张变体，页面按项目名稳定取一张",
+      "items": [
+        {
+          "name": "svc-solid-1",
+          "for": "单色纯色甲",
+          "title": "单色纯色甲",
+          "alt": "裸粉色单色纯色甲特写",
+          "px": "480x480",
+          "quality": 80
+        },
+        {
+          "name": "svc-solid-2",
+          "for": "单色纯色甲",
+          "title": "单色纯色甲",
+          "alt": "奶茶色单色纯色甲特写",
+          "px": "480x480",
+          "quality": 80
+        },
+        {
+          "name": "svc-solid-3",
+          "for": "单色纯色甲",
+          "title": "单色纯色甲",
+          "alt": "雾霾豆沙粉单色纯色甲特写",
+          "px": "480x480",
+          "quality": 80
+        },
+        {
+          "name": "svc-cateye-1",
+          "for": "猫眼渐变",
+          "title": "猫眼渐变",
+          "alt": "蓝紫粉渐变磁光猫眼美甲特写",
+          "px": "480x480",
+          "quality": 80
+        },
+        {
+          "name": "svc-cateye-2",
+          "for": "猫眼渐变",
+          "title": "猫眼渐变",
+          "alt": "粉金渐变磁光猫眼美甲特写",
+          "px": "480x480",
+          "quality": 80
+        },
+        {
+          "name": "svc-cateye-3",
+          "for": "猫眼渐变",
+          "title": "猫眼渐变",
+          "alt": "深墨绿星空猫眼美甲特写",
+          "px": "480x480",
+          "quality": 80
+        },
+        {
+          "name": "svc-french-1",
+          "for": "法式微笑线",
+          "title": "法式微笑线",
+          "alt": "白色细弧边法式微笑线美甲特写",
+          "px": "480x480",
+          "quality": 80
+        },
+        {
+          "name": "svc-french-2",
+          "for": "法式微笑线",
+          "title": "法式微笑线",
+          "alt": "浅蓝色细弧边法式微笑线美甲特写",
+          "px": "480x480",
+          "quality": 80
+        },
+        {
+          "name": "svc-french-3",
+          "for": "法式微笑线",
+          "title": "法式微笑线",
+          "alt": "镶细闪弧形微笑边的法式美甲特写",
+          "px": "480x480",
+          "quality": 80
+        },
+        {
+          "name": "svc-art-1",
+          "for": "手绘定制",
+          "title": "手绘定制",
+          "alt": "手绘小花与蝴蝶图案的美甲特写",
+          "px": "480x480",
+          "quality": 80
+        },
+        {
+          "name": "svc-art-2",
+          "for": "手绘定制",
+          "title": "手绘定制",
+          "alt": "晕染水彩花卉图案的美甲特写",
+          "px": "480x480",
+          "quality": 80
+        },
+        {
+          "name": "svc-art-3",
+          "for": "手绘定制",
+          "title": "手绘定制",
+          "alt": "极简几何线条图案的美甲特写",
+          "px": "480x480",
+          "quality": 80
+        },
+        {
+          "name": "svc-extension-1",
+          "for": "延长甲（全）",
+          "title": "延长甲（全）",
+          "alt": "长款透明甲床搭配细闪碎片的延长甲特写",
+          "px": "480x480",
+          "quality": 80
+        },
+        {
+          "name": "svc-extension-2",
+          "for": "延长甲（全）",
+          "title": "延长甲（全）",
+          "alt": "由透明过渡到淡蓝的渐变延长甲特写",
+          "px": "480x480",
+          "quality": 80
+        },
+        {
+          "name": "svc-extension-3",
+          "for": "延长甲（全）",
+          "title": "延长甲（全）",
+          "alt": "裸色方形长款延长甲特写",
+          "px": "480x480",
+          "quality": 80
+        },
+        {
+          "name": "svc-care-1",
+          "for": "卸甲 + 手部护理",
+          "title": "卸甲 + 手部护理",
+          "alt": "双手涂护手霜并轻轻按摩的护理特写",
+          "px": "480x480",
+          "quality": 80
+        },
+        {
+          "name": "svc-care-2",
+          "for": "卸甲 + 手部护理",
+          "title": "卸甲 + 手部护理",
+          "alt": "双手敷着白色手膜的护理特写",
+          "px": "480x480",
+          "quality": 80
+        },
+        {
+          "name": "svc-care-3",
+          "for": "卸甲 + 手部护理",
+          "title": "卸甲 + 手部护理",
+          "alt": "为指甲边缘涂抹护理油的特写",
+          "px": "480x480",
+          "quality": 80
+        }
+      ]
+    },
+    {
+      "key": "stylist",
+      "label": "美甲师头像",
+      "desc": "9 位，种子数据用前 3 位，其余 6 位是备用的（后台新增美甲师时直接顶上）",
+      "items": [
+        {
+          "name": "st-azhi",
+          "for": "阿枝",
+          "title": "阿枝",
+          "alt": "美甲师阿枝的职业头像",
+          "px": "192x192",
+          "quality": 82
+        },
+        {
+          "name": "st-linguo",
+          "for": "林果",
+          "title": "林果",
+          "alt": "资深美甲师林果的职业头像",
+          "px": "192x192",
+          "quality": 82
+        },
+        {
+          "name": "st-xiaoman",
+          "for": "小满",
+          "title": "小满",
+          "alt": "美甲师小满的职业头像",
+          "px": "192x192",
+          "quality": 82
+        },
+        {
+          "name": "st-suye",
+          "for": "苏叶",
+          "title": "苏叶",
+          "alt": "美甲师苏叶的职业头像",
+          "px": "192x192",
+          "quality": 82
+        },
+        {
+          "name": "st-jiangyue",
+          "for": "江月",
+          "title": "江月",
+          "alt": "美甲师江月的职业头像",
+          "px": "192x192",
+          "quality": 82
+        },
+        {
+          "name": "st-chenshi",
+          "for": "陈拾",
+          "title": "陈拾",
+          "alt": "美甲师陈拾的职业头像",
+          "px": "192x192",
+          "quality": 82
+        },
+        {
+          "name": "st-gunan",
+          "for": "顾南",
+          "title": "顾南",
+          "alt": "美甲师顾南的职业头像",
+          "px": "192x192",
+          "quality": 82
+        },
+        {
+          "name": "st-wenyan",
+          "for": "温言",
+          "title": "温言",
+          "alt": "美甲师温言的职业头像",
+          "px": "192x192",
+          "quality": 82
+        },
+        {
+          "name": "st-bailu",
+          "for": "白露",
+          "title": "白露",
+          "alt": "资深美甲师白露的职业头像",
+          "px": "192x192",
+          "quality": 82
+        }
+      ]
+    },
+    {
+      "key": "tier",
+      "label": "会员等级徽章",
+      "desc": "4 档，顾客端会员卡列表里的小图标",
+      "items": [
+        {
+          "name": "tier-1",
+          "for": "普通会员",
+          "title": "普通会员",
+          "alt": "普通会员的铜色圆形徽章",
+          "px": "128x128",
+          "quality": 84
+        },
+        {
+          "name": "tier-2",
+          "for": "银卡会员",
+          "title": "银卡会员",
+          "alt": "银卡会员的银色圆形徽章",
+          "px": "128x128",
+          "quality": 84
+        },
+        {
+          "name": "tier-3",
+          "for": "金卡会员",
+          "title": "金卡会员",
+          "alt": "金卡会员的金色圆形徽章",
+          "px": "128x128",
+          "quality": 84
+        },
+        {
+          "name": "tier-4",
+          "for": "黑卡会员",
+          "title": "黑卡会员",
+          "alt": "黑卡会员的深黑圆形徽章",
+          "px": "128x128",
+          "quality": 84
+        }
+      ]
+    },
+    {
+      "key": "extra",
+      "label": "备选素材",
+      "desc": "页面未直接使用，供做课件、海报或门店宣传时取用",
+      "items": [
+        {
+          "name": "brand-front",
+          "title": "门头外观",
+          "alt": "美甲沙门的门头外观，暖木色极简设计",
+          "px": "640x360",
+          "quality": 76
+        },
+        {
+          "name": "gift-detail",
+          "title": "充值礼品",
+          "alt": "浅粉色礼盒与缎带的充值礼品特写",
+          "px": "480x480",
+          "quality": 80
+        },
+        {
+          "name": "decor-wall",
+          "title": "装饰墙",
+          "alt": "挂着装饰画与垂吊绿植的沙龙装饰墙",
+          "px": "640x360",
+          "quality": 76
+        }
+      ]
+    }
+  ]
+}
