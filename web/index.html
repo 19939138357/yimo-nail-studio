@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>一抹美甲 · YIMO Nail Studio | 在线预约</title>
+<meta name="description" content="浏览美甲款式、价目与美甲师档期，在线预约和管理会员余额。">
+<meta name="theme-color" content="#fbf8f5">
+<link rel="icon" href="icon.svg"><link rel="stylesheet" href="theme.css">
+<script defer src="studio.js"></script>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4m8-4v4m-13 3h18M8 14h2m4 0h2m-8 3.5h2"/></symbol>
+<symbol id="person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.3"/><path d="M4 21c0-9 16-9 16 0"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+<symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+<symbol id="done" viewBox="0 0 24 24"><path d="m4 12 5 5 11-11"/></symbol>
+<symbol id="menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+<symbol id="star" viewBox="0 0 30 30"><path fill="currentColor" stroke="none" d="M15 0C14 11 12 14 0 15c12 1 14 4 15 15 1-11 3-14 15-15C18 14 16 11 15 0Z"/></symbol>
+</svg>
+<header><div class="wrap bar">
+<a class="brand" href="#home"><img src="icon.svg" width="45" height="45" alt=""><span>一抹美甲<small>YIMO NAIL STUDIO</small></span></a>
+<nav id="nav" aria-label="主导航">
+<a href="#styles">款式与价格</a><a href="#artists">美甲师</a><button data-action="orders">我的预约</button><button data-action="wallet">会员钱包</button>
+</nav>
+<button class="profile" data-action="account"><svg><use href="#person"/></svg><span id="account">会员登录</span></button>
+<button class="mobile" data-action="menu" aria-controls="nav" aria-expanded="false" aria-label="导航菜单"><svg><use href="#menu"/></svg></button>
+</div></header>
+<main id="home">
+<section class="hero">
+<img class="feature" src="assets/hero-nails.webp" alt="暖白丝缎上的裸粉色亮面美甲" fetchpriority="high" width="1536" height="864">
+<div class="wrap hero-inner">
+<div class="intro"><h1>把喜欢的颜色<br><em>留在指尖</em><svg><use href="#star"/></svg></h1>
+<p>选一款心仪的美甲，预约你的专属时光。</p>
+<div class="hero-links"><button class="primary" data-action="book"><svg><use href="#calendar"/></svg>立即预约</button><a href="#styles">浏览款式</a></div>
+<div id="mode"></div></div>
+<div class="carousel" aria-label="推荐款式"><button data-action="prev" aria-label="上一款"><svg><use href="#prev"/></svg></button><button id="look" data-action="look" aria-live="polite">裸粉丝缎</button><button data-action="next" aria-label="下一款"><svg><use href="#next"/></svg></button></div>
+</div></section>
+<div class="wrap">
+<section id="styles" class="block">
+<div class="section-head"><h2>款式与价格</h2><div class="filters" id="categories"></div></div>
+<div id="catalog" class="catalog" aria-live="polite">正在读取价目表…</div>
+</section>
+<section id="artists" class="block"><div class="section-head"><h2>选择美甲师</h2><span>每日 10:00 – 22:00</span></div>
+<div id="team"></div></section>
+<section class="block studio"><img loading="lazy" src="assets/hero.webp" alt="暖光下的美甲工作室"><div><h2>预约须知</h2>
+<details open><summary>如何选择合适的到店时间？</summary><p>预约时间按北京时间显示，每半小时一个起始时段。选好款式后，系统会根据服务时长检查美甲师的连续空档。</p></details>
+<details><summary>预约后可以取消吗？</summary><p>距离预约开始至少 24 小时，可在「我的预约」中取消，费用将按原扣款方式全额退回。临近到店时需由门店处理。</p></details>
+<details><summary>如何使用会员余额？</summary><p id="payment">预约时按当前会员等级结算，先使用赠金，再使用本金。可在会员钱包中查看明细。</p></details>
+<button class="secondary" data-action="vip">查看会员权益</button></div></section>
+</div>
+</main>
+<footer><div class="wrap"><span>一抹美甲 &nbsp; YIMO NAIL STUDIO</span><span id="signature">10:00 – 22:00</span><a href="#home">回到顶部</a></div></footer>
+<dialog aria-labelledby="panel-title"><div class="shell"><div class="panel-head"><button class="round" data-action="back" aria-label="返回上一步" hidden><svg><use href="#prev"/></svg></button><h2 id="panel-title"></h2><button class="round" data-action="close" aria-label="关闭"><svg><use href="#cross"/></svg></button></div><div class="panel"></div><div class="alert" role="alert" hidden></div><div class="panel-foot"></div></div></dialog>
+<div id="notice" role="status" hidden></div>
+<noscript>请启用 JavaScript 来查询时段和管理预约。</noscript>
+</body></html>

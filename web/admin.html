@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>商家后台 · 一抹美甲</title>
+  <link rel="stylesheet" href="/admin.css">
+  <script src="/admin.js" defer></script>
+</head>
+<body>
+  <main id="entrance">
+    <form id="login">
+      <div class="brand">一抹 <span>YIMO NAIL STUDIO</span></div>
+      <h1>商家后台登录</h1>
+      <p class="muted">店主 / 美甲师</p>
+      <label>手机号<input type="tel" name="phone" required inputmode="numeric" pattern="1[3-9][0-9]{9}" maxlength="11" placeholder="11 位手机号" autocomplete="username"></label>
+      <label>密码<input type="password" name="password" required minlength="8" maxlength="72" placeholder="至少 8 位" autocomplete="current-password"></label>
+      <p id="loginError" role="alert"></p>
+      <button class="primary" type="submit" disabled>登录后台</button>
+      <a href="/">返回门店前台</a>
+      <noscript>请启用 JavaScript 后登录。</noscript>
+    </form>
+  </main>
+  <div id="workspace" class="admin-shell" hidden>
+    <aside class="side">
+      <div class="brand">一抹 <span>YIMO NAIL STUDIO</span></div>
+      <nav id="sections" aria-label="后台导航"></nav>
+      <div class="identity">
+        <a href="/">门店前台</a>
+        <strong id="operator"></strong>
+        <button id="signout">退出登录</button>
+      </div>
+    </aside>
+    <main class="tabpanel">
+      <header>
+        <h1 id="title" tabindex="-1"></h1>
+        <button data-action="refresh" id="refresh">刷新</button>
+      </header>
+      <div id="panel"></div>
+    </main>
+  </div>
+  <dialog id="modal" aria-labelledby="modalTitle">
+    <header>
+      <h2 id="modalTitle"></h2>
+      <button type="button" data-action="close">关闭</button>
+    </header>
+    <form id="editor">
+      <div id="fields"></div>
+      <p id="editError" role="alert"></p>
+      <footer><button id="submitEdit" class="primary" type="submit">保存</button></footer>
+    </form>
+  </dialog>
+  <div id="notice" role="status"></div>
+</body>
+</html>

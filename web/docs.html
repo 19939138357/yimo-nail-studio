@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>接口说明 · 一抹美甲</title>
+  <link rel="stylesheet" href="/admin.css">
+</head>
+<body>
+  <main class="manual">
+    <header>
+      <div class="brand">一抹 <span>YIMO NAIL STUDIO</span></div>
+      <a href="/admin">返回商家后台</a>
+    </header>
+    <h1>门店接口说明</h1>
+    <p>店主和美甲师可查阅本页。以下路径均以 <code>/api</code> 开头。写请求应从同一站点发出，正文使用 UTF-8 编码的 JSON。登录后浏览器自动携带 <code>sid</code> 会话 Cookie，服务端根据会话判断权限。</p>
+    <p>金额单位为分，<code>12800</code> 表示 ¥128.00。折扣以万分比表示，<code>9500</code> 表示按原价的 95% 收费。预约时间使用门店当地时间，例如 <code>2026-10-28T14:00:00</code>。</p>
+    <p>成功响应从 <code>data</code> 取值。退出成功返回 204，无内容。失败响应包含 <code>error.code</code> 和 <code>error.message</code>，字段错误可查看 <code>error.details</code>。</p>
+    <h2>登录与门店资料</h2>
+    <dl>
+      <dt><code>GET /health</code></dt><dd>查询服务状态、服务器时间及是否启用体验模式。</dd>
+      <dt><code>POST /auth/register</code>　<code>POST /auth/login</code></dt>
+      <dd>提交手机号 <code>phone</code> 和密码 <code>password</code>。新顾客注册另需 <code>display_name</code>。公开体验模式下注册关闭，可通过 <code>POST /experience</code> 创建隔离的顾客体验会话。</dd>
+      <dt><code>GET /auth/me</code>　<code>POST /auth/logout</code></dt><dd>获取当前用户和角色，或注销会话。</dd>
+      <dt><code>GET /stylists</code>　<code>GET /services</code>　<code>GET /recharge-plans</code></dt><dd>获取在岗美甲师、在架项目和可用充值方案。</dd>
+    </dl>
+    <h2>顾客预约</h2>
+    <dl>
+      <dt><code>GET /availability?stylist_id=1&amp;service_id=1&amp;date=2026-10-28</code></dt>
+      <dd>返回当日时段、状态、项目时长和折后实付价。每 30 分钟一格，连续时段必须全部可用。</dd>
+      <dt><code>POST /bookings</code></dt>
+      <dd>需传 <code>Idempotency-Key</code> 请求头。首次成功返回 201，再次提交相同键返回 200，不重复扣款。
+        <pre>{"stylist_id":1,"service_id":1,"start_at":"2026-10-28T14:00:00","note":"裸粉色"}</pre>
+      </dd>
+      <dt><code>GET /bookings/mine?status=all</code>　<code>GET /bookings/{id}</code></dt><dd>查看本人的预约列表或详情。</dd>
+      <dt><code>POST /bookings/{id}/cancel</code></dt><dd>可传 <code>reason</code>。距离开始至少 24 小时可由顾客取消，退还原扣本金与赠金。</dd>
+      <dt><code>GET /wallet</code>　<code>GET /wallet/transactions?limit=50&amp;offset=0</code>　<code>GET /vip</code></dt><dd>查询本人余额、倒序资金流水和会员升级进度。</dd>
+    </dl>
+    <h2>店主与美甲师</h2>
+    <dl>
+      <dt><code>GET /admin/stats</code></dt><dd>获取门店概览。今日营收只统计已完成预约的实付金额。</dd>
+      <dt><code>GET /admin/bookings?status=all&amp;date=&amp;limit=20&amp;offset=0</code></dt>
+      <dd>按状态和日期查询预约。列表响应含 <code>items</code>、<code>total</code>、<code>offset</code>、<code>limit</code>。</dd>
+      <dt><code>PATCH /admin/bookings/{id}/status</code></dt><dd>将待确认预约改为 <code>{"status":"confirmed"}</code>，服务完成后改为 <code>{"status":"completed"}</code>。</dd>
+      <dt><code>POST /admin/bookings/{id}/cancel</code></dt><dd>取消待确认或已确认的预约并退回实付金额，不受顾客自助取消时间限制。</dd>
+      <dt><code>GET /admin/customers?search=&amp;limit=20&amp;offset=0</code></dt><dd>按昵称或手机号查找顾客，列表中的手机号已脱敏。</dd>
+      <dt><code>GET /admin/wallets/{user_id}</code></dt><dd>查询顾客钱包、会员信息与最近 50 笔流水。</dd>
+      <dt><code>GET /admin/services</code>　<code>GET /admin/stylists</code></dt><dd>列出全部服务与美甲师，包含停用项。</dd>
+    </dl>
+    <h2>仅店主可用</h2>
+    <dl>
+      <dt><code>POST /admin/wallets/{user_id}/recharge</code></dt><dd>线下收款后提交 <code>{"plan_id":2}</code>，需传 <code>Idempotency-Key</code> 请求头。返回 <code>replay: true</code> 表示此前已入账。</dd>
+      <dt><code>POST /admin/wallets/{user_id}/adjust</code></dt><dd>传入 <code>cash_cents</code>、<code>bonus_cents</code> 作为增减金额，必填 <code>reason</code>。至少变更一项，调整后各项均不可为负。调整不影响累计充值。</dd>
+      <dt><code>POST /admin/recharge-plans</code></dt><dd>创建方案，传入 <code>name</code>、<code>recharge_cents</code> 和 <code>bonus_cents</code>。</dd>
+      <dt><code>PATCH /admin/services/{id}</code></dt><dd>更新 <code>name</code>、<code>category</code>、<code>price_cents</code> 或 <code>active</code>。改价仅影响新预约。</dd>
+      <dt><code>PATCH /admin/stylists/{id}</code></dt><dd>更新 <code>title</code>、<code>intro</code> 或 <code>active</code>。状态 1 为启用，0 为停用。</dd>
+      <dt><code>GET /admin/audit?limit=100</code></dt><dd>查询近期操作人、变更时间、目标和详情。</dd>
+    </dl>
+    <h2>异常与重试</h2>
+    <p>预约和充值的每笔新操作要使用独立的 <code>Idempotency-Key</code>，长度为 8 至 80 个字符。网络中断后重试同一笔必须沿用原键。余额调整等其他写操作若未收到响应，先核对记录再处理。</p>
+    <p>401 请重新登录，403 请检查角色和请求来源，422 请核对输入字段。409 冲突时请根据错误码处理。<code>SLOT_TAKEN</code> 需要另选时段，<code>INSUFFICIENT_BALANCE</code> 需要核对余额，<code>INVALID_STATE</code> 需要刷新当前预约状态。</p>
+  </main>
+</body>
+</html>
