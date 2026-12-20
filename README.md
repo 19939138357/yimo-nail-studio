@@ -2,7 +2,7 @@
 
 一套单店预约和会员储值应用。顾客可以选款、查看每位美甲师的连续空档、预约和自助取消。门店可以确认订单、登记到店充值、维护价格和查询操作记录。
 
-[下载单文件体验版](https://github.com/19939138357/yimo-nail-studio/raw/refs/heads/main/yimo.html) · 下载后在浏览器打开即可预约，无需注册或启动服务器。
+[在线预约体验](https://jianli.saiguo.kdns.fr/yimo/) · [个人作品集](https://jianli.saiguo.kdns.fr/#yimo) · [完整源码包](yimo-source.zip) · [下载单文件体验版](https://github.com/19939138357/yimo-nail-studio/raw/refs/heads/main/yimo.html) · 下载后在浏览器打开即可预约，无需注册或启动服务器。
 
 ![一抹美甲首页](images/storefront.png)
 
