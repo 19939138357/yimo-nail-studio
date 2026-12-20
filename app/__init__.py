@@ -1,0 +1,1 @@
+"""Yimo nail reservation application."""
